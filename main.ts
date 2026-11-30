@@ -89,6 +89,12 @@ const CANDIDATES: Candidate[] = [
     turn: "answer the life, not the ping",
     counsel: true,
   },
+  {
+    text: "Your phone will buzz again soon; your life is the call you cannot miss.",
+    hook: "phone",
+    turn: "your life is the call you cannot miss",
+    counsel: true,
+  },
 ];
 
 // Score one candidate on the judge's criteria, most important first.
@@ -117,10 +123,15 @@ function score(candidate: Candidate): number {
   // 3. Memorable: a rhythm, image or turn of phrase that stays after
   //    one reading. A contrast built on "not" or a semicolon pivot
   //    gives the line its shape, and a concrete image (cloud, feed,
-  //    room, hour) gives it something to hold on to.
+  //    room, hour, phone, call) gives it something to hold on to.
+  //    A gimmick — a fortune-cookie cliche — costs points instead:
+  //    the judge rewards memorability "without leaning on a gimmick".
   if (/ not |; /.test(candidate.text)) points += 2;
-  if (/\b(cloud|feed|room|hour|morning|ping)\b/i.test(candidate.text)) {
+  if (/\b(cloud|feed|room|hour|morning|ping|phone|call)\b/i.test(candidate.text)) {
     points += 1;
+  }
+  if (/\b(destiny|stars align|lucky|fortune favors|good luck)\b/i.test(candidate.text)) {
+    points -= 3;
   }
 
   // 4. Speaks to a life in 2026: the line must actually name the
@@ -129,8 +140,11 @@ function score(candidate: Candidate): number {
   if (candidate.text.includes(candidate.hook)) points += 3;
 
   // 5. Leaves the reader something to carry: generous counsel rather
-  //    than a scolding or a slogan.
+  //    than a scolding or a slogan. Counsel that speaks to the reader
+  //    directly — "you", "your" — carries further than counsel spoken
+  //    about people in general, so direct address earns two points.
   if (candidate.counsel) points += 2;
+  if (/\b(you|your)\b/i.test(candidate.text)) points += 2;
 
   // Length for its own sake does not count, but the gate caps the line
   // at 80 characters and a fortune needs room for a setup and a payoff:

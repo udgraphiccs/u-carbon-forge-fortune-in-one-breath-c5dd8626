@@ -21,9 +21,9 @@ node main.ts
 The text is checked against the gate before it is written: 1–80
 characters, exactly one line, one sentence, no trailing newline.
 
-The winning line, the future arriving one notification at a time:
+The winning line, the algorithm knowing what you clicked:
 
-> The future arrives one notification at a time; answer the life, not the ping.
+> The algorithm knows what you clicked, not what you wanted.
 
 ---
 
